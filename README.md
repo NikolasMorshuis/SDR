@@ -97,13 +97,13 @@ Thanks to the authors for their great work and for making their code available!
 If you find this work useful, please cite our paper:
 
 ```bibtex
-@misc{morshuis2025sdr,
-      title={Mind the Detail: Uncovering Clinically Relevant Image Details in Accelerated MRI with Semantically Diverse Reconstructions}, 
-      author={Jan Nikolas Morshuis and Christian Schlarmann and Thomas Küstner and Christian F. Baumgartner and Matthias Hein},
-      year={2025},
-      eprint={2507.00670},
-      archivePrefix={arXiv},
-      primaryClass={eess.IV},
-      url={https://arxiv.org/abs/2507.00670}, 
+@inproceedings{morshuis2025mind,
+  title     = {Mind the Detail: Uncovering Clinically Relevant Image Details in Accelerated {MRI} with Semantically Diverse Reconstructions},
+  author    = {Morshuis, Jan Nikolas and Schlarmann, Christian and K{\"u}stner, Thomas and Baumgartner, Christian F. and Hein, Matthias},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2025},
+  pages     = {356--366},
+  year      = {2026},
+  publisher = {Springer Nature Switzerland},
+  doi       = {10.1007/978-3-032-04937-7_34}
 }
 ```
