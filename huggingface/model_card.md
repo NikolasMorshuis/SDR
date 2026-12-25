@@ -9,6 +9,8 @@ tags: [mri, medical-imaging, fastmri, vitdet, image-reconstruction]
 
 Pathology detectors used by **Semantically Diverse Reconstructions (SDR)**, from the MICCAI 2025 paper [Mind the Detail](https://arxiv.org/abs/2507.00670). SDR uses the features of the ViTDet (ViT-B) models to find MRI reconstructions that fit the same measurement but differ in clinically relevant content.
 
+**[Try the live demo](https://huggingface.co/spaces/FlyingDutchman123/sdr-demo)** in your browser.
+
 | File | Content |
 |---|---|
 | `vitdet_clean.safetensors` | full detector, trained on fastMRI+ knee annotations |

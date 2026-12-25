@@ -2,6 +2,8 @@
 
 Official code for the MICCAI 2025 paper **"Mind the Detail: Uncovering Clinically Relevant Image Details in Accelerated MRI with Semantically Diverse Reconstructions"** ([proceedings](https://doi.org/10.1007/978-3-032-04937-7_34), [open access](https://papers.miccai.org/miccai-2025/0567-Paper1731.html), [arXiv](https://arxiv.org/abs/2507.00670)).
 
+**[Try the live demo](https://huggingface.co/spaces/FlyingDutchman123/sdr-demo)** in your browser, without installing anything. It runs SDR on an artificial knee slice.
+
 ![Teaser figure](figs/teaser_fig.png)
 
 Accelerated MRI measures only part of k-space, so many images fit the same measurement. A reconstruction method returns one of them and can miss a small pathology. SDR takes an existing reconstruction and searches for others that fit the measurement equally well but look different to a pathology detector.
@@ -127,7 +129,7 @@ sdr/            the package: method.py (algorithm), physics.py, detector.py, dat
                 synthetic.py (artificial example)
 notebooks/      tutorials
 scripts/        checkpoint conversion, sample creation, comparison with the original code
-space/          Hugging Face Space
+space/          the live demo (Hugging Face Space)
 tests/          fast tests, run with `pytest`
 detectron2/     bundled copy of detectron2 (see its NOTICE.md)
 fastmri-plus/   fastMRI+ annotations (submodule)

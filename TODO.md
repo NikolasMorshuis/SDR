@@ -33,7 +33,7 @@ The code can be published before section 1 is finished. The README then keeps li
 - [x] Artificial example slice (`sdr/synthetic.py`), so that no permission from NYU is needed
 - [x] **(M)** Check that the Hugging Face account can host a ZeroGPU Space
 - [x] Upload the Space as private and test it on ZeroGPU (it needs the code on `main` and the public models, so section 2 comes first)
-- [ ] **(M)** Make the Space public
+- [x] **(M)** Make the Space public
 
 A real fastMRI slice may only be added after written permission from NYU (fastmri@med.nyu.edu).
 
