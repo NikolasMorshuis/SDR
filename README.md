@@ -29,7 +29,6 @@ python scripts/convert_checkpoints.py
 wget -O sample_data.zip "https://nc.mlcloud.uni-tuebingen.de/index.php/s/6LF8Wpt93NfDwGN/download"
 unzip sample_data.zip && unzip sample_data/fastMRI.zip -d sample_data/
 python -m sdr.annotations     # convert the fastMRI+ annotations
-python scripts/make_sample.py # create the small example used by the notebooks
 ```
 
 Run the demo:
@@ -41,6 +40,8 @@ python demo.py --slice 18
 This writes a figure and the reconstructions to `results/ddip/acc12/`.
 
 ## Notebooks
+
+The notebooks only need the models. Their example is an artificial knee slice without patient data, created on first use by `sdr/synthetic.py`. It illustrates the method; for results on real data, see the paper.
 
 | Notebook | Content |
 |---|---|
@@ -118,7 +119,8 @@ The optimisation amplifies rounding errors. The same seed can give visibly diffe
 ## Repository structure
 
 ```
-sdr/            the package: method.py (algorithm), physics.py, detector.py, data.py, visualize.py
+sdr/            the package: method.py (algorithm), physics.py, detector.py, data.py, visualize.py,
+                synthetic.py (artificial example)
 notebooks/      tutorials
 scripts/        checkpoint conversion, sample creation, comparison with the original code
 space/          Hugging Face Space

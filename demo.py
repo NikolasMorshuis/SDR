@@ -29,6 +29,7 @@ def parse_args():
     p.add_argument("--use_proposed_bbox", action="store_true",
                    help="use regions proposed by the detector instead of annotations")
     p.add_argument("--gamma", type=float, default=5.0, help="data consistency weight")
+    p.add_argument("--min_score", type=float, default=0.2, help="hide detections below this score in the figure")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     p.add_argument("--output", help="output folder; default: output_dir from the config")
@@ -54,12 +55,12 @@ def fastmri_samples(args, paths):
         yield sample
 
 
-def save(result, sample, output):
+def save(result, sample, output, min_score):
     output.mkdir(parents=True, exist_ok=True)
     recons = torch.stack([result.original, *result.variants]).numpy()
     np.savez_compressed(output / f"{sample.name}.npz", recons=recons,
                         distances=result.distances, boxes=result.boxes.numpy())
-    plot_result(result, sample).savefig(output / f"{sample.name}.png", dpi=150)
+    plot_result(result, sample, min_score).savefig(output / f"{sample.name}.png", dpi=150)
 
 
 def main():
@@ -85,7 +86,7 @@ def main():
             sample.init_recon, sample.kspace, sample.maps, sample.mask, detector,
             boxes=None if args.use_proposed_bbox else sample.boxes, config=config,
         )
-        save(result, sample, output)
+        save(result, sample, output, args.min_score)
         n_done += 1
         print(f"{sample.name}: feature distance {result.distances[0]:.1f} -> "
               f"{result.distances[-1]:.1f}, {time.time() - start:.0f} s, saved to {output}")

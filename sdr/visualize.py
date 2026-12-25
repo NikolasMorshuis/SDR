@@ -32,7 +32,8 @@ def draw_boxes(ax, boxes, labels=None, scores=None, color="tab:red"):
         y, va = (y0 - offset, "bottom") if i % 2 == 0 else (y1 + offset, "top")
         y = min(max(y, 14), height - 14)
         x, ha = (x0, "left") if x0 < width / 2 else (x1, "right")
-        ax.text(x, y, text, color="white", fontsize=7, va=va, ha=ha,
+        # in_layout=False: the images must not move when boxes are hidden
+        ax.text(x, y, text, color="white", fontsize=7, va=va, ha=ha, in_layout=False,
                 bbox=dict(facecolor=color, alpha=0.7, pad=1, lw=0))
 
 
@@ -42,12 +43,13 @@ def _detections(ax, instances, min_score):
                instances.scores[keep])
 
 
-def plot_result(result, sample=None, min_score=0.05, show_boxes=True):
+def plot_result(result, sample=None, min_score=0.2, show_boxes=True):
     """Compare all reconstructions. Returns a matplotlib figure.
 
     Top row: images with detections (annotations for the reference). Bottom row:
     zero-filled image and absolute differences to the initial reconstruction.
-    With ``show_boxes=False`` the images are shown without boxes and labels.
+    Detections with a score below ``min_score`` are hidden (the detector itself drops
+    those below 0.05). With ``show_boxes=False`` the images are shown without boxes and labels.
     """
     from matplotlib.figure import Figure
 

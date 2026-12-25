@@ -13,8 +13,6 @@ Goal: researchers can install the code, run SDR on their own data, evaluate the 
 
 ## 1. Evaluation code
 
-- [ ] **(M)** Confirm whether the paper's figures come from the runs with feature noise (`tta` in the run name)
-- [ ] Add this option to `SDRConfig`, off by default
 - [ ] `sdr/evaluation.py`: detector, merging of detections, recall and mAP
 - [ ] Reproduce the saved scores of the paper runs
 - [ ] `evaluate.py`, notebook `04_evaluate_reconstructions.ipynb`, tests, README section
@@ -32,13 +30,12 @@ The code can be published before section 1 is finished. The README then keeps li
 
 ## 3. Hugging Face demo
 
-- [ ] **(M)** Get NYU's permission to share one fastMRI slice and images of it
-- [ ] Upload the example slice as a private dataset, and set `SAMPLE_REPO` in `sdr/hub.py`
+- [x] Artificial example slice (`sdr/synthetic.py`), so that no permission from NYU is needed
 - [ ] **(M)** Check that the Hugging Face account can host a ZeroGPU Space
-- [ ] Upload the Space as private and test it on ZeroGPU (it installs the code from `main`, so section 2 comes first)
-- [ ] **(M)** Make the dataset and the Space public
+- [ ] Upload the Space as private and test it on ZeroGPU (it needs the code on `main` and the public models, so section 2 comes first)
+- [ ] **(M)** Make the Space public
 
-If NYU says no: remove the built-in example, so that the Space only accepts uploads.
+A real fastMRI slice may only be added after written permission from NYU (fastmri@med.nyu.edu).
 
 ## 4. Finish
 

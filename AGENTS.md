@@ -4,7 +4,7 @@ Code for the MICCAI 2025 paper "Mind the Detail" (SDR). See `README.md` for what
 
 ## Layout
 
-- `sdr/method.py`: the algorithm; `physics.py`: forward model and CG; `detector.py`: ViTDet; `data.py`: samples, masks, input checks; `hub.py`: Hugging Face repo names
+- `sdr/method.py`: the algorithm; `physics.py`: forward model and CG; `detector.py`: ViTDet; `data.py`: samples, masks, input checks; `hub.py`: Hugging Face repo name; `synthetic.py`: artificial example slice, no patient data
 - `demo.py`, `notebooks/`, `space/app.py`: thin users of the package
 - `scripts/compare_with_original.py`: bit-exact check against the originally released script (commit 62e9e34)
 - `detectron2/`: bundled copy, see its `NOTICE.md`; change it as little as possible
