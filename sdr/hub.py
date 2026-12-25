@@ -2,8 +2,7 @@
 import os
 from pathlib import Path
 
-# Set this after uploading, e.g. "user/sdr-vitdet-fastmri-knee"
-MODEL_REPO = os.environ.get("SDR_MODEL_REPO") or None
+MODEL_REPO = os.environ.get("SDR_MODEL_REPO") or "FlyingDutchman123/sdr-vitdet-fastmri-knee"
 
 
 def load_example(folder="sample_data"):

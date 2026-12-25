@@ -7,8 +7,14 @@ therefore prove little, and this script expects bit-identical results on the sam
 device. Data loading is compared separately, up to float precision.
 
 Needs the git history, the full sample data, the original checkpoints (.pth/.pt),
-the converted ones and the annotations (`python -m sdr.annotations`). The original
-code also needs some packages that `sdr` does not:
+the converted ones and the annotations (`python -m sdr.annotations`). To get the
+checkpoints:
+
+    wget --content-disposition -P models "https://nc.mlcloud.uni-tuebingen.de/index.php/s/85eWEAbm8S2yWLS/download"
+    wget --content-disposition -P models "https://nc.mlcloud.uni-tuebingen.de/index.php/s/GAS9fGAdZsBKQfJ/download"
+    python scripts/convert_checkpoints.py
+
+The original code also needs some packages that `sdr` does not:
 
     pip install scikit-image scipy sigpy pandas "setuptools<81"
 

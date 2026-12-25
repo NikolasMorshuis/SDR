@@ -24,7 +24,7 @@ Goal: researchers can install the code, run SDR on their own data, evaluate the 
 - [ ] Push `research-release`, check that CI passes, open a pull request (after the maintainer's OK)
 - [x] **(M)** Merge into `main`
 - [x] **(M)** Make the model repo public
-- [ ] Set `MODEL_REPO` in `sdr/hub.py`, and replace the manual download and conversion steps in the README
+- [x] Set `MODEL_REPO` in `sdr/hub.py`, and replace the manual download and conversion steps in the README
 
 The code can be published before section 1 is finished. The README then keeps listing the evaluation as not included.
 
