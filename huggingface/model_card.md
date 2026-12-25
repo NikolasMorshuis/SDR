@@ -1,5 +1,5 @@
 ---
-license: TODO
+license: cc-by-nc-4.0
 library_name: pytorch
 pipeline_tag: object-detection
 tags: [mri, medical-imaging, fastmri, vitdet, image-reconstruction]
@@ -35,6 +35,10 @@ The input is a 320 x 320 magnitude image, scaled so that its 99th percentile is 
 - They were trained on fastMRI knee images only. Other anatomies, scanners or contrasts are untested.
 - Many classes are rare in the training data, so detection quality differs strongly between them.
 - SDR variants show what the measurement does not rule out. They are not evidence that a pathology is present.
+
+## Licence
+
+The weights are released under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/), for non-commercial use with attribution. The code has its own licence.
 
 ## Citation
 

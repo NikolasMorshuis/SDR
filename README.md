@@ -152,4 +152,4 @@ This project builds on [DDIP3D](https://github.com/hyungjin-chung/DDIP3D), [dete
 
 ## Licence
 
-The code is released under the licence in [LICENSE](LICENSE). The bundled detectron2 is licensed under Apache 2.0. The fastMRI data has its own data use agreement and may not be redistributed without permission.
+The code is released under the licence in [LICENSE](LICENSE). The model weights are released under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). The bundled detectron2 is licensed under Apache 2.0. The fastMRI data has its own data use agreement and may not be redistributed without permission.
