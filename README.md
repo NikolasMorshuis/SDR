@@ -106,7 +106,13 @@ Get the multi-coil knee validation set from [fastMRI](https://fastmri.med.nyu.ed
 
 Then run, for example, `python demo.py --volume file1000277 --acc_factor 8 --baserec ddip`. Slices without an initial reconstruction are skipped. Fixed masks for the 104 test volumes are included for even acceleration factors from 2 to 24. The volumes of the validation and test splits are in `sdr/assets/`.
 
-## What is not included
+### Evaluation Protocol & Data Split 
+To ensure efficient evaluation focused on clinically relevant regions, the metrics reported in the paper were calculated on a curated subset of the data:
+
+- Pathology Focus: We filtered for slices containing pathology annotations (n=1005).
+- Subsampling: To reduce redundancy between adjacent slices and computational load, we selected every second slice.
+
+The final evaluation set consists of 503 slices.
 
 - Code or models for the initial reconstructions (DDIP, CSGM, L1, end-to-end)
 - Training code for the detector and its robust fine-tuning
@@ -134,15 +140,14 @@ The bundled `detectron2` conflicts with a separately installed one, so use a fre
 ## Citation
 
 ```bibtex
-@InProceedings{MorJan_Mind_MICCAI2025,
-    author    = {Morshuis, Jan Nikolas and Schlarmann, Christian and K{\"u}stner, Thomas and Baumgartner, Christian F. and Hein, Matthias},
-    title     = {{Mind the Detail: Uncovering Clinically Relevant Image Details in Accelerated MRI with Semantically Diverse Reconstructions}},
-    booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2025},
-    year      = {2025},
-    publisher = {Springer Nature Switzerland},
-    volume    = {LNCS 15961},
-    month     = {September},
-    pages     = {356--366}
+@inproceedings{morshuis2025mind,
+  title     = {Mind the Detail: Uncovering Clinically Relevant Image Details in Accelerated {MRI} with Semantically Diverse Reconstructions},
+  author    = {Morshuis, Jan Nikolas and Schlarmann, Christian and K{\"u}stner, Thomas and Baumgartner, Christian F. and Hein, Matthias},
+  booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2025},
+  pages     = {356--366},
+  year      = {2026},
+  publisher = {Springer Nature Switzerland},
+  doi       = {10.1007/978-3-032-04937-7_34}
 }
 ```
 
