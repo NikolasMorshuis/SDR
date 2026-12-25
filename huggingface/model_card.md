@@ -20,7 +20,7 @@ Pathology detectors used by **Semantically Diverse Reconstructions (SDR)**, from
 
 The robust files contain only the backbone and are loaded on top of `vitdet_clean`.
 
-The Faster R-CNN is independent of the ViTDet models, so that SDR is not evaluated with the network that it optimises against. It was trained on fully sampled fastMRI images with fastMRI+ annotations, starting from COCO weights. It uses the detectron2 config `COCO-Detection/faster_rcnn_R_101_FPN_3x.yaml` with 22 classes. In the paper's evaluation, images were resized from 320 to 800 pixels (detectron2's default) and then to 640 pixels by its test-time augmentation wrapper, without flips; skipping the first step changes the scores. A loader and the evaluation code are not part of the `sdr` package yet.
+The Faster R-CNN is independent of the ViTDet models, so that SDR is not evaluated with the network that it optimises against. It was trained on fully sampled fastMRI images with fastMRI+ annotations. It uses the detectron2 config `COCO-Detection/faster_rcnn_R_101_FPN_3x.yaml` with 22 classes. In the paper's evaluation, images were resized from 320 to 800 pixels (detectron2's default) and then to 640 pixels by its test-time augmentation wrapper; skipping the first step changes the scores. A loader and the evaluation code are not part of the `sdr` package yet.
 
 ## Usage
 
@@ -38,7 +38,7 @@ The ViTDet input is a 320 x 320 magnitude image, scaled so that its 99th percent
 
 - **Not for clinical use.** The models are research tools and were not validated for diagnosis.
 - They were trained on fastMRI knee images only. Other anatomies, scanners or contrasts are untested.
-- Many classes are rare in the training data, so detection quality differs strongly between them.
+- Many classes are rare in the training data, so detection quality differs between them.
 - SDR variants show what the measurement does not rule out. They are not evidence that a pathology is present.
 
 ## Licence
