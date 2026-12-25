@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sdr-mri"
+version = "0.1.0"
+description = "Semantically Diverse Reconstructions for accelerated MRI (MICCAI 2025)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "Jan Nikolas Morshuis" }]
+dependencies = [
+    "torch>=2.7,<2.12",  # fvcore needs torch.jit.script, which newer versions removed
+    "torchvision",
+    "numpy",
+    "h5py",
+    "matplotlib",
+    "pyyaml",
+    "safetensors",
+    "huggingface-hub",
+    # Needed by the bundled detectron2
+    "cloudpickle",
+    "fvcore",
+    "iopath",
+    "omegaconf>=2.1",
+    "opencv-python-headless",
+    "pillow",
+    "pycocotools",
+    "tabulate",
+    "termcolor",
+    "timm",
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyter", "nbconvert"]
+demo = ["gradio>=5"]
+test = ["pytest"]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2507.00670"
+Code = "https://github.com/NikolasMorshuis/SDR"
+
+[tool.setuptools.packages.find]
+include = ["sdr*", "detectron2*"]
+namespaces = true
+
+[tool.setuptools.package-data]
+sdr = ["assets/*"]
+detectron2 = ["LICENSE", "NOTICE.md", "configs/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
