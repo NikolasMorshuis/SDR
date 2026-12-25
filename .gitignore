@@ -22,3 +22,4 @@ venv/
 .DS_Store
 .idea/
 /thesis_figs/
+/HANDOFF.local.md
