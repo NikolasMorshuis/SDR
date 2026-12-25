@@ -42,11 +42,12 @@ def _detections(ax, instances, min_score):
                instances.scores[keep])
 
 
-def plot_result(result, sample=None, min_score=0.05):
+def plot_result(result, sample=None, min_score=0.05, show_boxes=True):
     """Compare all reconstructions. Returns a matplotlib figure.
 
     Top row: images with detections (annotations for the reference). Bottom row:
     zero-filled image and absolute differences to the initial reconstruction.
+    With ``show_boxes=False`` the images are shown without boxes and labels.
     """
     from matplotlib.figure import Figure
 
@@ -62,19 +63,21 @@ def plot_result(result, sample=None, min_score=0.05):
 
     show(ax[1, 0], to_display(result.zero_filled), "Zero-filled")
     if sample is not None and sample.image is not None:
-        show(ax[0, 0], to_display(sample.image), "Fully sampled + annotations")
-        if sample.boxes is not None:
+        show(ax[0, 0], to_display(sample.image), "Fully sampled + annotations" if show_boxes else "Fully sampled")
+        if show_boxes and sample.boxes is not None:
             size = sample.image.shape[-1]
             draw_boxes(ax[0, 0], xywh_to_xyxy(sample.boxes) * size, sample.labels, color="tab:green")
 
     show(ax[0, 1], to_display(result.original), "Initial reconstruction")
-    _detections(ax[0, 1], result.original_detections, min_score)
+    if show_boxes:
+        _detections(ax[0, 1], result.original_detections, min_score)
 
     original = to_display(result.original)
     diffs = [np.abs(to_display(v) - original) for v in result.variants]
     vmax = max(d.max() for d in diffs) or 1
     for i, variant in enumerate(result.variants):
         show(ax[0, i + 2], to_display(variant), f"SDR variant {i + 1}")
-        _detections(ax[0, i + 2], result.variant_detections[i], min_score)
+        if show_boxes:
+            _detections(ax[0, i + 2], result.variant_detections[i], min_score)
         show(ax[1, i + 2], diffs[i], f"|Variant {i + 1} - initial|", cmap="magma", vmax=vmax)
     return fig
