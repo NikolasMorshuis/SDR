@@ -22,18 +22,18 @@ Goal: researchers can install the code, run SDR on their own data, evaluate the 
 - [ ] **(M)** Run `python scripts/compare_with_original.py --device cuda` on an NVIDIA GPU
 - [ ] **(M)** Read the README and the model card
 - [ ] Push `research-release`, check that CI passes, open a pull request (after the maintainer's OK)
-- [ ] **(M)** Merge into `main`
-- [ ] **(M)** Make the model repo public
-- [ ] Set `MODEL_REPO` in `sdr/hub.py`, and replace the manual download and conversion steps in the README
+- [x] **(M)** Merge into `main`
+- [x] **(M)** Make the model repo public
+- [x] Set `MODEL_REPO` in `sdr/hub.py`, and replace the manual download and conversion steps in the README
 
 The code can be published before section 1 is finished. The README then keeps listing the evaluation as not included.
 
 ## 3. Hugging Face demo
 
 - [x] Artificial example slice (`sdr/synthetic.py`), so that no permission from NYU is needed
-- [ ] **(M)** Check that the Hugging Face account can host a ZeroGPU Space
-- [ ] Upload the Space as private and test it on ZeroGPU (it needs the code on `main` and the public models, so section 2 comes first)
-- [ ] **(M)** Make the Space public
+- [x] **(M)** Check that the Hugging Face account can host a ZeroGPU Space
+- [x] Upload the Space as private and test it on ZeroGPU (it needs the code on `main` and the public models, so section 2 comes first)
+- [x] **(M)** Make the Space public
 
 A real fastMRI slice may only be added after written permission from NYU (fastmri@med.nyu.edu).
 

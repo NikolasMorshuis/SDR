@@ -37,7 +37,7 @@ def main():
 
     api = HfApi()
     kind = {"models": "model", "space": "space"}[args.what]
-    extra = {"space_sdk": "gradio"} if kind == "space" else {}
+    extra = {"space_sdk": "gradio", "space_hardware": "zero-a10g"} if kind == "space" else {}
     api.create_repo(args.repo, repo_type=kind, private=True, exist_ok=True, **extra)
     if kind == "space":
         api.add_space_variable(args.repo, "SDR_MODEL_REPO", args.model_repo)

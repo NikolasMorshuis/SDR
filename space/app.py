@@ -48,7 +48,7 @@ def _run(regions, backbone, epsilon, steps, seed):
 
 
 if spaces:
-    _run = spaces.GPU(duration=60)(_run)
+    _run = spaces.GPU(duration=30)(_run)
 
 
 def draw(shown, show_boxes, min_certainty):

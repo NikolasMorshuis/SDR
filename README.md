@@ -2,6 +2,8 @@
 
 Official code for the MICCAI 2025 paper **"Mind the Detail: Uncovering Clinically Relevant Image Details in Accelerated MRI with Semantically Diverse Reconstructions"** ([proceedings](https://doi.org/10.1007/978-3-032-04937-7_34), [open access](https://papers.miccai.org/miccai-2025/0567-Paper1731.html), [arXiv](https://arxiv.org/abs/2507.00670)).
 
+**[Try the live demo](https://huggingface.co/spaces/FlyingDutchman123/sdr-demo)** in your browser, without installing anything. It runs SDR on an artificial knee slice.
+
 ![Teaser figure](figs/teaser_fig.png)
 
 Accelerated MRI measures only part of k-space, so many images fit the same measurement. A reconstruction method returns one of them and can miss a small pathology. SDR takes an existing reconstruction and searches for others that fit the measurement equally well but look different to a pathology detector.
@@ -19,13 +21,11 @@ python -m venv .venv && source .venv/bin/activate
 pip install -e ".[notebooks]"
 ```
 
-Download the models and sample data (about 4 GB) and prepare them:
+Then open [notebooks/01_quickstart.ipynb](notebooks/01_quickstart.ipynb). It needs no data. The [models](https://huggingface.co/FlyingDutchman123/sdr-vitdet-fastmri-knee) (about 800 MB) are downloaded from Hugging Face on first use.
+
+To run SDR on a real fastMRI volume, download the sample data (1.8 GB, about twice that when unpacked):
 
 ```bash
-wget --content-disposition -P models "https://nc.mlcloud.uni-tuebingen.de/index.php/s/85eWEAbm8S2yWLS/download"
-wget --content-disposition -P models "https://nc.mlcloud.uni-tuebingen.de/index.php/s/GAS9fGAdZsBKQfJ/download"
-python scripts/convert_checkpoints.py
-
 wget -O sample_data.zip "https://nc.mlcloud.uni-tuebingen.de/index.php/s/6LF8Wpt93NfDwGN/download"
 unzip sample_data.zip && unzip sample_data/fastMRI.zip -d sample_data/
 python -m sdr.annotations     # convert the fastMRI+ annotations
@@ -41,7 +41,7 @@ This writes a figure and the reconstructions to `results/ddip/acc12/`.
 
 ## Notebooks
 
-The notebooks only need the models. Their example is an artificial knee slice without patient data, created on first use by `sdr/synthetic.py`. It illustrates the method; for results on real data, see the paper.
+The notebooks use an artificial knee slice without patient data. It is created on first use by `sdr/synthetic.py`. It illustrates the method; for results on real data, see the paper.
 
 | Notebook | Content |
 |---|---|
@@ -91,7 +91,7 @@ The FFT is centred and orthonormal, and intensities are scaled so that the 99th 
 ### Detector backbones (`--vit_rob`)
 
 - `imagenet` (default): ViTDet trained on fastMRI+, backbone then made adversarially robust on ImageNet
-- `fastmri`: the same, but made robust on fastMRI+ (not part of the download above yet)
+- `fastmri`: the same, but made robust on fastMRI+
 - `none`: the standard, non-robust detector
 
 ## Use the fastMRI dataset
@@ -129,7 +129,7 @@ sdr/            the package: method.py (algorithm), physics.py, detector.py, dat
                 synthetic.py (artificial example)
 notebooks/      tutorials
 scripts/        checkpoint conversion, sample creation, comparison with the original code
-space/          Hugging Face Space
+space/          the live demo (Hugging Face Space)
 tests/          fast tests, run with `pytest`
 detectron2/     bundled copy of detectron2 (see its NOTICE.md)
 fastmri-plus/   fastMRI+ annotations (submodule)
