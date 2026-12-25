@@ -13,6 +13,7 @@ FILES = {
     "vitdet_clean": "vitdet_clean.pth",
     "vitdet_robust_ft_in": "vitdet_robust_ft_in.pt",
     "vitdet_robust_ft_fastmri": "vitdet_robust_ft_fastmri.pt",
+    "faster_rcnn_r101_eval": "faster_rcnn_r101_eval.pth",
 }
 
 

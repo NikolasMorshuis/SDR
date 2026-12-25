@@ -5,17 +5,20 @@ pipeline_tag: object-detection
 tags: [mri, medical-imaging, fastmri, vitdet, image-reconstruction]
 ---
 
-# SDR detector for fastMRI knee images
+# SDR detectors for fastMRI knee images
 
-ViTDet (ViT-B) pathology detectors used by **Semantically Diverse Reconstructions (SDR)**, from the MICCAI 2025 paper [Mind the Detail](https://arxiv.org/abs/2507.00670). SDR uses their features to find MRI reconstructions that fit the same measurement but differ in clinically relevant content.
+Pathology detectors used by **Semantically Diverse Reconstructions (SDR)**, from the MICCAI 2025 paper [Mind the Detail](https://arxiv.org/abs/2507.00670). SDR uses the features of the ViTDet (ViT-B) models to find MRI reconstructions that fit the same measurement but differ in clinically relevant content.
 
 | File | Content |
 |---|---|
 | `vitdet_clean.safetensors` | full detector, trained on fastMRI+ knee annotations |
 | `vitdet_robust_ft_in.safetensors` | adversarially robust backbone, fine-tuned on ImageNet (default) |
 | `vitdet_robust_ft_fastmri.safetensors` | adversarially robust backbone, fine-tuned on fastMRI+ |
+| `faster_rcnn_r101_eval.safetensors` | separate Faster R-CNN (ResNet-101 FPN), used only to evaluate the reconstructions |
 
 The robust files contain only the backbone and are loaded on top of `vitdet_clean`.
+
+The Faster R-CNN is independent of the ViTDet models, so that SDR is not evaluated with the network that it optimises against. It was trained on fully sampled fastMRI images with fastMRI+ annotations, starting from COCO weights. It uses the detectron2 config `COCO-Detection/faster_rcnn_R_101_FPN_3x.yaml` with 22 classes. In the paper's evaluation, images were resized from 320 to 800 pixels (detectron2's default) and then to 640 pixels by its test-time augmentation wrapper, without flips; skipping the first step changes the scores. A loader and the evaluation code are not part of the `sdr` package yet.
 
 ## Usage
 
@@ -27,7 +30,7 @@ from sdr.detector import Detector
 detector = Detector.from_pretrained("imagenet", repo_id="REPO_ID")
 ```
 
-The input is a 320 x 320 magnitude image, scaled so that its 99th percentile is about 1. The model predicts boxes for the 22 fastMRI+ knee classes, listed in `sdr/assets/label_map.yaml`.
+The ViTDet input is a 320 x 320 magnitude image, scaled so that its 99th percentile is about 1. All models predict boxes for the 22 fastMRI+ knee classes, listed in `sdr/assets/label_map.yaml`.
 
 ## Limitations
 

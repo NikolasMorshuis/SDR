@@ -11,7 +11,7 @@ from pathlib import Path
 from huggingface_hub import HfApi
 
 ROOT = Path(__file__).resolve().parents[1]
-WEIGHTS = ["vitdet_clean", "vitdet_robust_ft_in", "vitdet_robust_ft_fastmri"]
+WEIGHTS = ["vitdet_clean", "vitdet_robust_ft_in", "vitdet_robust_ft_fastmri", "faster_rcnn_r101_eval"]
 
 
 def main():
