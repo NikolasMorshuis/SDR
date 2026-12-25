@@ -1,102 +1,155 @@
 # Semantically Diverse Reconstructions (SDR)
 
-Official implementation of our MICCAI 2025 paper: 
+Official code for the MICCAI 2025 paper **"Mind the Detail: Uncovering Clinically Relevant Image Details in Accelerated MRI with Semantically Diverse Reconstructions"** ([proceedings](https://doi.org/10.1007/978-3-032-04937-7_34), [open access](https://papers.miccai.org/miccai-2025/0567-Paper1731.html), [arXiv](https://arxiv.org/abs/2507.00670)).
 
-**"Mind the Detail: Uncovering Clinically Relevant Image Details in Accelerated MRI with Semantically Diverse Reconstructions"**
+![Teaser figure](figs/teaser_fig.png)
 
-![Teaser Figure](figs/teaser_fig.png)
+Accelerated MRI measures only part of k-space, so many images fit the same measurement. A reconstruction method returns one of them and can miss a small pathology. SDR takes an existing reconstruction and searches for others that fit the measurement equally well but look different to a pathology detector.
 
-## 🔗 Paper
+**This is research code. It is not intended for clinical use.**
 
-[Mind the Detail: Uncovering Clinically Relevant
-Image Details in Accelerated MRI with
-Semantically Diverse Reconstructions](https://arxiv.org/abs/2507.00670)
+## Quickstart
 
-## 📂 Repository Structure
+You need Python 3.10 or newer. A GPU is recommended, but not required: one slice took about 25 seconds on an Apple M5 Pro CPU.
 
-```plaintext
-.
-├── README.md
-├── requirements.txt
-├── yolo_functions        # Functions for YOLO format conversion
-├── detectron2            # Detectron2 functions for object detection
-├── fastmri-plus          # fastMRI-Plus annotations
-├── vit_config            # Configuration file for ViT model
-├── data                  # Infos about data and splits; dataset
-├── physics               # Physics functions for MRI reconstruction
-├── config.yaml           # Set paths for fastMRI and initial reconstructions
-├── demo.py               # Demo script to run the model
-```
-
-## 🚀 Getting Started
-
-### Clone the repository
 ```bash
-  git clone --recursive https://github.com/NikolasMorshuis/SDR
-  cd SDR
+git clone --recursive https://github.com/NikolasMorshuis/SDR
+cd SDR
+python -m venv .venv && source .venv/bin/activate
+pip install -e ".[notebooks]"
 ```
 
-### Install dependencies
-You can create a virtual environment:
+Download the models and sample data (about 4 GB) and prepare them:
+
 ```bash
-  python -m venv venv
-  source venv/bin/activate  # On Windows use venv\Scripts\activate
+wget --content-disposition -P models "https://nc.mlcloud.uni-tuebingen.de/index.php/s/85eWEAbm8S2yWLS/download"
+wget --content-disposition -P models "https://nc.mlcloud.uni-tuebingen.de/index.php/s/GAS9fGAdZsBKQfJ/download"
+python scripts/convert_checkpoints.py
+
+wget -O sample_data.zip "https://nc.mlcloud.uni-tuebingen.de/index.php/s/6LF8Wpt93NfDwGN/download"
+unzip sample_data.zip && unzip sample_data/fastMRI.zip -d sample_data/
+python -m sdr.annotations     # convert the fastMRI+ annotations
+python scripts/make_sample.py # create the small example used by the notebooks
 ```
-Then install the required packages:
+
+Run the demo:
+
 ```bash
-  pip install -r requirements.txt
+python demo.py --slice 18
 ```
 
-### Download models and sample data
-You can download the pre-trained models and example data using:
-```bash
-  wget --content-disposition -P ./models "https://nc.mlcloud.uni-tuebingen.de/index.php/s/85eWEAbm8S2yWLS/download"
-  wget --content-disposition -P ./models "https://nc.mlcloud.uni-tuebingen.de/index.php/s/GAS9fGAdZsBKQfJ/download"
-  wget -O sample_data.zip "https://nc.mlcloud.uni-tuebingen.de/index.php/s/6LF8Wpt93NfDwGN/download"
-  unzip sample_data.zip
-  unzip sample_data/fastMRI.zip -d sample_data/
-  rm sample_data.zip
-  rm sample_data/fastMRI.zip
+This writes a figure and the reconstructions to `results/ddip/acc12/`.
+
+## Notebooks
+
+| Notebook | Content |
+|---|---|
+| [01_quickstart](notebooks/01_quickstart.ipynb) | Run SDR on one slice and compare the results |
+| [02_how_sdr_works](notebooks/02_how_sdr_works.ipynb) | The algorithm step by step, and its main parameters |
+| [03_use_your_own_data](notebooks/03_use_your_own_data.ipynb) | Input format, conventions, and running without annotations |
+
+## Use it in Python
+
+```python
+from sdr import SDRConfig, generate_diverse_reconstructions
+from sdr.detector import Detector
+
+detector = Detector.from_pretrained("imagenet", device="cuda")
+result = generate_diverse_reconstructions(
+    init_recon,  # complex (H, W)
+    kspace,      # complex (coils, H, W), undersampled
+    maps,        # complex (coils, H, W), sum(|maps|^2) = 1
+    mask,        # (W,) or (H, W), 1 = sampled
+    detector,
+    boxes=None,  # None: the detector proposes the regions of interest
+    config=SDRConfig(seed=0),
+)
+result.variants  # list of complex (H, W) reconstructions
 ```
 
-### Prepare the format of the fastmri-plus annotations
-This will create a new folder `labels_yolo_knee` containing the annotations in the YOLO format, located in `./data`
-```bash
-  python yolo_functions/fastmri_plus.py
+The FFT is centred and orthonormal, and intensities are scaled so that the 99th percentile of the image magnitude is about 1. `sdr.data.check_sample` tells you if a convention does not match.
+
+### Parameters (`SDRConfig`)
+
+| Name | Default | Meaning |
+|---|---|---|
+| `n_recons` | 3 | number of reconstructions, including the initial one |
+| `epsilon` | 3.0 | maximum L2 norm of each perturbation |
+| `lr` | 0.02 | Adam step size |
+| `steps` | 10 | optimisation length; the total is `steps * (n_recons - 1) - n_recons` = 17 updates |
+| `gamma` | 5.0 | data consistency weight in the conjugate gradient step |
+| `cg_iters` | 5 | conjugate gradient iterations |
+| `perturb_boxes` | `True` | randomly shift and rescale the given boxes |
+| `seed` | 0 | random seed |
+
+### Regions of interest
+
+- **Annotated boxes** are the default in `demo.py`. They come from the *ground-truth* fastMRI+ annotations and are randomly shifted and rescaled. This simulates a reader who points to a suspicious region.
+- **Proposed boxes** (`boxes=None` or `--use_proposed_bbox`) come from the detector and need no annotations.
+
+### Detector backbones (`--vit_rob`)
+
+- `imagenet` (default): ViTDet trained on fastMRI+, backbone then made adversarially robust on ImageNet
+- `fastmri`: the same, but made robust on fastMRI+ (not part of the download above yet)
+- `none`: the standard, non-robust detector
+
+## Use the fastMRI dataset
+
+Get the multi-coil knee validation set from [fastMRI](https://fastmri.med.nyu.edu/) and set the paths in `config.yaml`:
+
+```
+<fastmri_data>/multicoil_val/<volume>.h5            original fastMRI files
+<fastmri_data>/multicoil_val_maps/<volume>.h5       coil maps, dataset "s_maps" (slices, coils, H, W)
+<initial_recons>/<method>/acc<N>/<volume>_<slice>_00.npy   complex (320, 320)
 ```
 
-### Run the demo
-You can run the demo with the following command:
-```bash
-  python demo.py --acc_factor 12 --debug
+Then run, for example, `python demo.py --volume file1000277 --acc_factor 8 --baserec ddip`. Slices without an initial reconstruction are skipped. Fixed masks for the 104 test volumes are included for even acceleration factors from 2 to 24. The volumes of the validation and test splits are in `sdr/assets/`.
+
+## What is not included
+
+- Code or models for the initial reconstructions (DDIP, CSGM, L1, end-to-end)
+- Training code for the detector and its robust fine-tuning
+- The evaluation behind the tables and figures in the paper
+
+## Reproducibility
+
+The optimisation amplifies rounding errors. The same seed can give visibly different variants on other hardware or library versions, so judge several seeds rather than a single image. `scripts/compare_with_original.py` checks that this package gives bit-identical results to the originally released script on the same machine.
+
+## Repository structure
+
+```
+sdr/            the package: method.py (algorithm), physics.py, detector.py, data.py, visualize.py
+notebooks/      tutorials
+scripts/        checkpoint conversion, sample creation, comparison with the original code
+space/          Hugging Face Space
+tests/          fast tests, run with `pytest`
+detectron2/     bundled copy of detectron2 (see its NOTICE.md)
+fastmri-plus/   fastMRI+ annotations (submodule)
 ```
 
-### Use your own data
-You can use your own fastmri data and your own initial reconstructions. Just set the paths in `config.yaml` and run the demo script as shown above.
-
-
-## Acknowledgements
-This project uses some functionalities from the following repositories:
-- [DDIP3D](https://github.com/hyungjin-chung/DDIP3D)
-- [Detectron2](https://github.com/facebookresearch/detectron2)
-- [CSGM-MRI-Langevin](https://github.com/utcsilab/csgm-mri-langevin)
-- [Robust CLIP](https://github.com/chs20/RobustVLM)
-- [fastMRI](https://github.com/facebookresearch/fastMRI)
-- [fastMRI-Plus](https://github.com/microsoft/fastmri-plus)
-
-Thanks to the authors for their great work and for making their code available!
+The bundled `detectron2` conflicts with a separately installed one, so use a fresh environment.
 
 ## Citation
-If you find this work useful, please cite our paper:
 
 ```bibtex
-@misc{morshuis2025sdr,
-      title={Mind the Detail: Uncovering Clinically Relevant Image Details in Accelerated MRI with Semantically Diverse Reconstructions}, 
-      author={Jan Nikolas Morshuis and Christian Schlarmann and Thomas Küstner and Christian F. Baumgartner and Matthias Hein},
-      year={2025},
-      eprint={2507.00670},
-      archivePrefix={arXiv},
-      primaryClass={eess.IV},
-      url={https://arxiv.org/abs/2507.00670}, 
+@InProceedings{MorJan_Mind_MICCAI2025,
+    author    = {Morshuis, Jan Nikolas and Schlarmann, Christian and K{\"u}stner, Thomas and Baumgartner, Christian F. and Hein, Matthias},
+    title     = {{Mind the Detail: Uncovering Clinically Relevant Image Details in Accelerated MRI with Semantically Diverse Reconstructions}},
+    booktitle = {Medical Image Computing and Computer Assisted Intervention -- MICCAI 2025},
+    year      = {2025},
+    publisher = {Springer Nature Switzerland},
+    volume    = {LNCS 15961},
+    month     = {September},
+    pages     = {356--366}
 }
 ```
+
+If you use the data or annotations, please also cite [fastMRI](https://fastmri.med.nyu.edu/) and [fastMRI+](https://github.com/microsoft/fastmri-plus).
+
+## Acknowledgements
+
+This project builds on [DDIP3D](https://github.com/hyungjin-chung/DDIP3D), [detectron2](https://github.com/facebookresearch/detectron2), [CSGM-MRI-Langevin](https://github.com/utcsilab/csgm-mri-langevin), [Robust CLIP](https://github.com/chs20/RobustVLM), [fastMRI](https://github.com/facebookresearch/fastMRI) and [fastMRI+](https://github.com/microsoft/fastmri-plus). Thanks to the authors for making their work available.
+
+## Licence
+
+The code is released under the licence in [LICENSE](LICENSE). The bundled detectron2 is licensed under Apache 2.0. The fastMRI data has its own data use agreement and may not be redistributed without permission.

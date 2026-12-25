@@ -1,4 +1,24 @@
-results/
-sample_data/
-figs/
-models/
+# Downloads and outputs
+/models/
+/sample_data/
+/data/
+/results/
+*.safetensors
+*.pth
+*.pkl
+!/sdr/assets/test_masks.pkl
+
+# Python
+__pycache__/
+*.egg-info/
+/build/
+/dist/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Local
+.DS_Store
+.idea/
+/thesis_figs/
