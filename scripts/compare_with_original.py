@@ -7,7 +7,10 @@ therefore prove little, and this script expects bit-identical results on the sam
 device. Data loading is compared separately, up to float precision.
 
 Needs the git history, the full sample data, the original checkpoints (.pth/.pt),
-the converted ones and the annotations (`python -m sdr.annotations`):
+the converted ones and the annotations (`python -m sdr.annotations`). The original
+code also needs some packages that `sdr` does not:
+
+    pip install scikit-image scipy sigpy pandas "setuptools<81"
 
     python scripts/compare_with_original.py --device cuda
 """
