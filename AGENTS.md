@@ -1,6 +1,6 @@
 # Notes for coding agents
 
-Code for the MICCAI 2025 paper "Mind the Detail" (SDR). See `README.md` for what it does. If `HANDOFF.local.md` exists, read it first: it holds the current task and local paths.
+Code for the MICCAI 2025 paper "Mind the Detail" (SDR). See `README.md` for what it does. If `HANDOFF.local.md` exists, read it first: it holds the current task and local paths. `TODO.md` lists what is left before the release; tick items off as you finish them.
 
 ## Layout
 
