@@ -24,3 +24,6 @@ venv/
 /thesis_figs/
 /HANDOFF.local.md
 /*.local.py
+/huggingface/
+/TODO.md
+/AGENTS.md
