@@ -1,5 +1,10 @@
 # Semantically Diverse Reconstructions (SDR)
 
+[![Paper](https://img.shields.io/badge/MICCAI%202025-Paper-1f6feb)](https://papers.miccai.org/miccai-2025/0567-Paper1731.html)
+[![arXiv](https://img.shields.io/badge/arXiv-2507.00670-b31b1b?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2507.00670)
+[![Live demo](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Demo-ffc107)](https://huggingface.co/spaces/FlyingDutchman123/sdr-demo)
+[![Models](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Models-ffc107)](https://huggingface.co/FlyingDutchman123/sdr-vitdet-fastmri-knee)
+
 Official code for the MICCAI 2025 paper **"Mind the Detail: Uncovering Clinically Relevant Image Details in Accelerated MRI with Semantically Diverse Reconstructions"** ([proceedings](https://doi.org/10.1007/978-3-032-04937-7_34), [open access](https://papers.miccai.org/miccai-2025/0567-Paper1731.html), [arXiv](https://arxiv.org/abs/2507.00670)).
 
 **[Try the live demo](https://huggingface.co/spaces/FlyingDutchman123/sdr-demo)** in your browser, without installing anything. It runs SDR on an artificial knee slice.
@@ -113,10 +118,6 @@ To ensure efficient evaluation focused on clinically relevant regions, the metri
 - Subsampling: To reduce redundancy between adjacent slices and computational load, we selected every second slice.
 
 The final evaluation set consists of 503 slices.
-
-- Code or models for the initial reconstructions (DDIP, CSGM, L1, end-to-end)
-- Training code for the detector and its robust fine-tuning
-- The evaluation behind the tables and figures in the paper
 
 ## Reproducibility
 
