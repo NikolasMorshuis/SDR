@@ -28,21 +28,16 @@ pip install -e ".[notebooks]"
 
 Then open [notebooks/01_quickstart.ipynb](notebooks/01_quickstart.ipynb). It needs no data. The [models](https://huggingface.co/FlyingDutchman123/sdr-vitdet-fastmri-knee) (about 800 MB) are downloaded from Hugging Face on first use.
 
-To run SDR on a real fastMRI volume, download the sample data (1.8 GB, about twice that when unpacked):
+To run the same example from the command line:
 
 ```bash
-wget -O sample_data.zip "https://nc.mlcloud.uni-tuebingen.de/index.php/s/6LF8Wpt93NfDwGN/download"
-unzip sample_data.zip && unzip sample_data/fastMRI.zip -d sample_data/
-python -m sdr.annotations     # convert the fastMRI+ annotations
+python -c "from sdr.hub import load_example; load_example()"   # create the example slice
+python demo.py --sample sample_data/synthetic_knee.npz
 ```
 
-Run the demo:
+This writes a figure and the reconstructions to `results/`.
 
-```bash
-python demo.py --slice 18
-```
-
-This writes a figure and the reconstructions to `results/ddip/acc12/`.
+fastMRI data may not be redistributed, so this repository does not include any. To run SDR on real data, get access to fastMRI and follow [Use the fastMRI dataset](#use-the-fastmri-dataset).
 
 ## Notebooks
 
@@ -101,7 +96,7 @@ The FFT is centred and orthonormal, and intensities are scaled so that the 99th 
 
 ## Use the fastMRI dataset
 
-Get the multi-coil knee validation set from [fastMRI](https://fastmri.med.nyu.edu/) and set the paths in `config.yaml`:
+Request access to the multi-coil knee validation set from [NYU fastMRI](https://fastmri.med.nyu.edu/). You also need coil maps, for example estimated with ESPIRiT (BART or SigPy), and an initial reconstruction of each slice from any method. This repository does not include code for either. Set the paths in `config.yaml`:
 
 ```
 <fastmri_data>/multicoil_val/<volume>.h5            original fastMRI files
@@ -109,7 +104,14 @@ Get the multi-coil knee validation set from [fastMRI](https://fastmri.med.nyu.ed
 <initial_recons>/<method>/acc<N>/<volume>_<slice>_00.npy   complex (320, 320)
 ```
 
-Then run, for example, `python demo.py --volume file1000277 --acc_factor 8 --baserec ddip`. Slices without an initial reconstruction are skipped. Fixed masks for the 104 test volumes are included for even acceleration factors from 2 to 24. The volumes of the validation and test splits are in `sdr/assets/`.
+Then convert the fastMRI+ annotations once and run the demo:
+
+```bash
+python -m sdr.annotations
+python demo.py --volume file1000277 --slice 18 --acc_factor 12 --baserec ddip
+```
+
+`--baserec` is the `<method>` folder. The results are written to `results/<method>/acc<N>/`. Without `--slice`, all annotated slices of the volume are used. Slices without an initial reconstruction are skipped. Fixed masks for the 104 test volumes are included for even acceleration factors from 2 to 24. The volumes of the validation and test splits are in `sdr/assets/`.
 
 ### Evaluation Protocol & Data Split 
 To ensure efficient evaluation focused on clinically relevant regions, the metrics reported in the paper were calculated on a curated subset of the data:
